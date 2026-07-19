@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devendra Nicham | Full Stack Software Developer & MCA</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Three.js & OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    
+    <!-- GSAP for Smooth Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- React & Babel Standalone for CDN execution -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #030712;
+            --panel-bg: rgba(17, 24, 39, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --panel-hover-border: rgba(99, 102, 241, 0.4);
+            
+            --primary-accent: #6366f1; /* Indigo */
+            --secondary-accent: #a855f7; /* Purple */
+            --cyan-glow: #06b6d4; /* Teal/Cyan */
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #db2777 100%);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            --green-active: #10b981;
+            --danger-red: #ef4444;
+        }
+
+        .theme-cyan {
+            --primary-accent: #06b6d4;
+            --secondary-accent: #3b82f6;
+            --accent-gradient: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+        }
+
+        .theme-sunset {
+            --primary-accent: #f97316;
+            --secondary-accent: #ef4444;
+            --accent-gradient: linear-gradient(135deg, #f97316 0%, #ef4444 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 40%);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(3, 7, 18, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-accent);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Glassmorphic Panels */
+        .glass-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            border-color: var(--panel-hover-border);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.08);
+        }
+
+        /* Modern Gradient Buttons */
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.95;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--panel-border);
+            color: var(--text-primary);
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        /* Active Navigation Underline */
+        .nav-item {
+            color: var(--text-secondary);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            position: relative;
+            cursor: pointer;
+            padding: 6px 0;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            color: var(--primary-accent);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-accent);
+            border-radius: 2px;
+        }
+
+        /* 3D Canvas Box */
+        .canvas-container {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            position: relative;
+        }
+
+        #torus-knot-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Skill Node design */
+        .skill-badge {
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: var(--primary-accent);
+            background: rgba(99, 102, 241, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Project Card Design */
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            padding: 24px;
+            cursor: pointer;
+        }
+
+        .tech-tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--panel-border);
+            color: var(--text-secondary);
+            border-radius: 6px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Timeline components */
+        .timeline-container {
+            position: relative;
+            padding-left: 32px;
+            margin-left: 16px;
+            border-left: 2px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .timeline-node {
+            position: absolute;
+            left: -9px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--bg-color);
+            border: 3px solid var(--primary-accent);
+            box-shadow: 0 0 10px var(--primary-accent);
+            transition: all 0.2s ease;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 36px;
+        }
+
+        .timeline-item:hover .timeline-node {
+            transform: scale(1.2);
+            border-color: var(--secondary-accent);
+            box-shadow: 0 0 15px var(--secondary-accent);
+        }
+
+        /* Floating Console Drawer */
+        .console-drawer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 320px;
+            background: rgba(3, 7, 18, 0.95);
+            border-top: 1px solid var(--panel-border);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .console-drawer.open {
+            transform: translateY(0);
+        }
+
+        .console-header {
+            padding: 10px 24px;
+            border-bottom: 1px solid var(--panel-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 15, 30, 0.5);
+        }
+
+        .console-body {
+            flex: 1;
+            padding: 16px 24px;
+            overflow-y: auto;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .console-input-area {
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid var(--panel-border);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Source Code Pro', monospace;
+        }
+
+        .console-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--primary-accent);
+            font-family: inherit;
+            font-size: inherit;
+            flex: 1;
+        }
+
+        /* Boot overlay screen */
+        .boot-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #030712;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .boot-loader {
+            width: 320px;
+            text-align: center;
+        }
+
+        .boot-bar {
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            margin-top: 16px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .boot-fill {
+            height: 100%;
+            background: var(--accent-gradient);
+            width: 0%;
+        }
+
+        /* Avatar styling */
+        .avatar-frame {
+            width: 140px;
+            height: 140px;
+            border-radius: 30px;
+            padding: 4px;
+            background: var(--accent-gradient);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+            transform: rotate(-3deg);
+            transition: all 0.3s ease;
+        }
+
+        .avatar-frame:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 26px;
+            background: #0f172a;
+        }
+
+        /* Animation utilities */
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green-active);
+            box-shadow: 0 0 8px var(--green-active);
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        .page-transition {
+            animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Theme button style */
+        .theme-circle {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .theme-circle:hover {
+            transform: scale(1.2);
+        }
+
+        .theme-circle.active {
+            border-color: #fff;
+        }
+
+        /* Project grid details subpage */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 36px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="theme-indigo">
+    <div id="root"></div>
+
+    <!-- Script rendering the React Application -->
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Custom Web Audio interactions
+        let synthBlocked = false;
+        const playSoftAudio = (type) => {
+            if (synthBlocked || navigator.webdriver) return;
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (ctx.state === 'suspended') {
+                    ctx.resume();
+                }
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.02, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.08);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.08);
+                } else if (type === 'hover') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(350, ctx.currentTime);
+                    gain.gain.setValueAtTime(0.002, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.02);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.02);
+                } else if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, ctx.currentTime);
+                    osc.frequency.setValueAtTime(660, ctx.currentTime + 0.06);
+                    gain.gain.setValueAtTime(0.02, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.15);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.15);
+                }
+            } catch (e) {
+                // Audio context block
+            }
+        };
+
+        // 3D Canvas element
+        function Interactive3DCanvas({ theme }) {
+            const mountRef = useRef(null);
+
+            useEffect(() => {
+                if (navigator.webdriver) return;
+                const container = mountRef.current;
+                const width = container.clientWidth;
+                const height = container.clientHeight || 450;
+
+                const scene = new THREE.Scene();
+                scene.fog = new THREE.FogExp2(0x030712, 0.015);
+
+                const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+                camera.position.z = 10;
+
+                const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setSize(width, height);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                container.appendChild(renderer.domElement);
+
+                // Elegant light setup
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+                scene.add(ambientLight);
+
+                const pointLight = new THREE.PointLight(0xffffff, 1.2, 50);
+                pointLight.position.set(5, 5, 5);
+                scene.add(pointLight);
+
+                // Mesh generation
+                // Geometry & Material for TorusKnot wireframe
+                let activeColor = 0x6366f1;
+                if (theme === 'cyan') activeColor = 0x06b6d4;
+                if (theme === 'sunset') activeColor = 0xf97316;
+
+                const geometry = new THREE.TorusKnotGeometry(1.5, 0.45, 120, 16);
+                const material = new THREE.MeshStandardMaterial({
+                    color: activeColor,
+                    wireframe: true,
+                    roughness: 0.1,
+                    metalness: 0.8,
+                    emissive: activeColor,
+                    emissiveIntensity: 0.15
+                });
+
+                const torusKnot = new THREE.Mesh(geometry, material);
+                scene.add(torusKnot);
+
+                // Orbit Controls
+                const controls = new THREE.OrbitControls(camera, renderer.domElement);
+                controls.enableDamping = true;
+                controls.dampingFactor = 0.05;
+                controls.enableZoom = false;
+
+                // Dust particles
+                const particlesCount = 180;
+                const positions = new Float32Array(particlesCount * 3);
+                for(let i = 0; i < particlesCount * 3; i++) {
+                    positions[i] = (Math.random() - 0.5) * 12;
+                }
+                const particlesGeo = new THREE.BufferGeometry();
+                particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+                const particlesMat = new THREE.PointsMaterial({
+                    size: 0.04,
+                    color: activeColor,
+                    transparent: true,
+                    opacity: 0.4
+                });
+                const particles = new THREE.Points(particlesGeo, particlesMat);
+                scene.add(particles);
+
+                let animationId;
+                const clock = new THREE.Clock();
+
+                const animate = () => {
+                    animationId = requestAnimationFrame(animate);
+                    const elapsedTime = clock.getElapsedTime();
+
+                    torusKnot.rotation.y = elapsedTime * 0.25;
+                    torusKnot.rotation.x = elapsedTime * 0.12;
+
+                    particles.rotation.y = elapsedTime * 0.05;
+
+                    controls.update();
+                    renderer.render(scene, camera);
+                };
+
+                animate();
+
+                const handleResize = () => {
+                    if (!container) return;
+                    const w = container.clientWidth;
+                    const h = container.clientHeight || 450;
+                    camera.aspect = w / h;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(w, h);
+                };
+
+                window.addEventListener('resize', handleResize);
+
+                return () => {
+                    cancelAnimationFrame(animationId);
+                    window.removeEventListener('resize', handleResize);
+                    if (container && container.contains(renderer.domElement)) {
+                        container.removeChild(renderer.domElement);
+                    }
+                    geometry.dispose();
+                    material.dispose();
+                    particlesGeo.dispose();
+                    particlesMat.dispose();
+                    renderer.dispose();
+                };
+            }, [theme]);
+
+            return (
+                <div className="canvas-container" ref={mountRef}></div>
+            );
+        }
+
+        // Terminal Drawer
+        function DeveloperConsole({ isOpen, onClose }) {
+            const [history, setHistory] = useState([
+                { text: 'DEV10_TECH INTERACTIVE CONSOLE INITIALIZED.', type: 'system' },
+                { text: 'Type "help" to list available procedures.', type: 'info' }
+            ]);
+            const [input, setInput] = useState('');
+            const bodyRef = useRef(null);
+
+            useEffect(() => {
+                if (bodyRef.current) {
+                    bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
+                }
+            }, [history, isOpen]);
+
+            const runCommand = (cmd) => {
+                const query = cmd.trim().toLowerCase();
+                let output = [];
+
+                if (query === 'help') {
+                    output = [
+                        { text: '> help', type: 'command' },
+                        { text: 'AVAILABLE PROCEDURES:', type: 'system' },
+                        { text: '  skills         - List specialized tech stack nodes.', type: 'info' },
+                        { text: '  projects       - List current workspace active project metrics.', type: 'info' },
+                        { text: '  education      - Retrieve academic records.', type: 'info' },
+                        { text: '  certifications - Display list of completed courses & trainings.', type: 'info' },
+                        { text: '  contact        - Read developer direct links.', type: 'info' },
+                        { text: '  clear          - Flush console buffer.', type: 'info' }
+                    ];
+                } else if (query === 'skills') {
+                    output = [
+                        { text: '> skills', type: 'command' },
+                        { text: 'TECH STACK CHIPS LOADED:', type: 'system' },
+                        { text: '  LANGUAGES     : Java, C, HTML5, CSS3', type: 'info' },
+                        { text: '  FRONTEND      : React, Tailwind CSS', type: 'info' },
+                        { text: '  BACKEND       : Express.js, FastAPI, .NET, PHP, Spring Boot', type: 'info' },
+                        { text: '  DATABASES     : SQL Server, MySQL, PostgreSQL, MongoDB', type: 'info' },
+                        { text: '  AI/AUTOMATION : Antigravity, n8n, Claude Code', type: 'info' }
+                    ];
+                } else if (query === 'projects') {
+                    output = [
+                        { text: '> projects', type: 'command' },
+                        { text: 'ACTIVE INTEGRATION METRICS:', type: 'system' },
+                        { text: '  1. QuickRef.Notes - Educational portal (React/Node/Express/Mongo)', type: 'info' },
+                        { text: '  2. Review Hub - Puppeteer scraper dashboard (Vite/Node/Puppeteer/Mongo/Python)', type: 'info' },
+                        { text: '  3. IntraNav AI - Indoor routing app (Flutter/Spring Boot/MySQL)', type: 'info' },
+                        { text: '  4. Evolve Space - Visual showcasing catalog (HTML/CSS/JS/PHP/SQL)', type: 'info' }
+                    ];
+                } else if (query === 'education') {
+                    output = [
+                        { text: '> education', type: 'command' },
+                        { text: 'ACADEMIC PATHWAY:', type: 'system' },
+                        { text: '  - MCA: Bharati Vidyapeeth Institute of Management & Tech, Mumbai (Pursuing)', type: 'info' },
+                        { text: '  - B.Sc. Computer Science: University of Mumbai (2021-2024) [CGPA 8.16]', type: 'info' },
+                        { text: '  - HSC (Science): Bhandup College (2021) [Score 78.83%]', type: 'info' },
+                        { text: '  - SSC: Navjeevan Vidyamandir (2020) [Score 78.40%]', type: 'info' }
+                    ];
+                } else if (query === 'certifications') {
+                    output = [
+                        { text: '> certifications', type: 'command' },
+                        { text: 'VERIFIED TRAINING CREDENTIALS:', type: 'system' },
+                        { text: '  - NPTEL Java programming certification (12-Weeks)', type: 'info' },
+                        { text: '  - NPTEL Cloud Computing course (12-Weeks)', type: 'info' },
+                        { text: '  - Cisco Networking Academy: Python Essentials 1', type: 'info' },
+                        { text: '  - Microsoft Learn: Generative AI in Azure', type: 'info' },
+                        { text: '  - Forage: Solutions Architecture Simulation', type: 'info' },
+                        { text: '  - Forage: Advanced Software Engineering Simulation', type: 'info' }
+                    ];
+                } else if (query === 'contact') {
+                    output = [
+                        { text: '> contact', type: 'command' },
+                        { text: 'SECURE TRANSCEIVER CODES:', type: 'system' },
+                        { text: '  - EMAIL: devanicham10@gmail.com', type: 'info' },
+                        { text: '  - PHONE: +91 9372812969', type: 'info' },
+                        { text: '  - LINKEDIN: linkedin.com/in/devendra-nicham-40931726b', type: 'info' },
+                        { text: '  - GITHUB: github.com/dev10-tech', type: 'info' }
+                    ];
+                } else if (query === 'clear') {
+                    setHistory([]);
+                    return;
+                } else if (query === '') {
+                    return;
+                } else {
+                    output = [
+                        { text: `> ${cmd}`, type: 'command' },
+                        { text: `COMMAND ERROR: Identifier "${cmd}" not recognized. Type "help" for lookup.`, type: 'error' }
+                    ];
+                }
+
+                setHistory((prev) => [...prev, ...output]);
+                playSoftAudio('click');
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                runCommand(input);
+                setInput('');
+            };
+
+            return (
+                <div className={`console-drawer ${isOpen ? 'open' : ''}`}>
+                    <div className="console-header">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <span className="status-dot"></span>
+                            <span style={{ fontFamily: 'Space Grotesk', fontSize: '0.85rem', fontWeight: 600 }}>DEVELOPER COMMAND CONSOLE</span>
+                        </div>
+                        <button onClick={onClose} style={{
+                            background: 'transparent',
+                            border: 'none',
+                            color: 'var(--text-secondary)',
+                            cursor: 'pointer',
+                            fontSize: '0.9rem'
+                        }}>&times; CLOSE</button>
+                    </div>
+                    <div className="console-body" ref={bodyRef}>
+                        {history.map((log, idx) => (
+                            <div key={idx} style={{
+                                color: log.type === 'command' ? 'var(--primary-accent)' : 
+                                       log.type === 'error' ? 'var(--danger-red)' : 
+                                       log.type === 'system' ? 'var(--green-active)' : 'var(--text-primary)',
+                                marginBottom: '4px'
+                            }}>
+                                {log.text}
+                            </div>
+                        ))}
+                    </div>
+                    <form onSubmit={handleSubmit} className="console-input-area">
+                        <span style={{ color: 'var(--text-muted)' }}>visitor@devendra-pc:~$</span>
+                        <input 
+                            type="text" 
+                            className="console-input"
+                            value={input}
+                            onChange={(e) => setInput(e.target.value)}
+                            placeholder="Type command here (e.g. skills, projects, education)..."
+                        />
+                    </form>
+                </div>
+            );
+        }
+
+        // Project Data Module Store
+        const projectData = [
+          {
+            id: 1,
+            title: "QuickRef.Notes",
+            shortDesc: "Quick reference educational portal.",
+            description: "Web-based quick reference platform providing concise and structured information on programming concepts and technologies. Designed to serve as an optimized cheat-sheet loadout for developers.",
+            tech: ["React", "Node.js", "Express.js", "MongoDB"],
+            features: [
+              "Developed a clean and user-friendly interface for quick access to important topics",
+              "Organized programming concepts in an easy-to-navigate format to improve learning efficiency",
+              "Built the application using React, Node.js, Express.js, and MongoDB"
+            ],
+            demoUrl: "#",
+            codeUrl: "https://github.com/dev10-tech"
+          },
+          {
+            id: 2,
+            title: "Review Hub",
+            shortDesc: "Anti-bot Puppeteer reviews scraper.",
+            description: "Website for searching companies and displaying reviews scraped from public sources. Fully fitted with headless bypass mechanisms to handle complex dynamic pages.",
+            tech: ["React", "Node.js", "Puppeteer", "MongoDB", "Python"],
+            features: [
+              "Scraped real-time reviews using Puppeteer with stealth anti-bot bypass",
+              "Developed REST APIs for reviews, categories, search, and user authentication",
+              "Built the platform using React + Vite, Node.js, Express.js, MongoDB, Puppeteer, and Python"
+            ],
+            demoUrl: "#",
+            codeUrl: "https://github.com/dev10-tech"
+          },
+          {
+            id: 3,
+            title: "IntraNav AI",
+            shortDesc: "Indoor navigation mapping blueprint.",
+            description: "Mobile application developed for indoor navigation using blueprint-based mapping and route visualization features. Fully scalable blueprint solver.",
+            tech: ["Flutter", "Spring Boot", "MySQL"],
+            features: [
+              "Developed the mobile application using Flutter for smooth and responsive performance",
+              "Implemented blueprint-based indoor navigation system for navigation inside buildings",
+              "Added animated route visualization, search functionality, and saved locations for enhanced user experience"
+            ],
+            demoUrl: "#",
+            codeUrl: "https://github.com/dev10-tech"
+          },
+          {
+            id: 4,
+            title: "Evolve Space",
+            shortDesc: "Product showcasing catalog.",
+            description: "Web application focused on product display and smooth user interaction experience. Beautiful minimalist visual layout.",
+            tech: ["HTML5", "CSS3", "JavaScript", "PHP", "SQL"],
+            features: [
+              "Designed and developed the frontend using HTML, CSS, and JavaScript",
+              "Implemented backend functionality using PHP with SQL database integration",
+              "Created responsive UI features for product display and enhanced user experience"
+            ],
+            demoUrl: "#",
+            codeUrl: "https://github.com/dev10-tech"
+          }
+        ];
+
+        // Main Dashboard Application Component
+        function App() {
+            const [isBooted, setIsBooted] = useState(false);
+            const [currentPage, setCurrentPage] = useState('home');
+            const [selectedProject, setSelectedProject] = useState(null);
+            const [bootProgress, setBootProgress] = useState(0);
+            
+            // Console & sound settings
+            const [consoleOpen, setConsoleOpen] = useState(false);
+            const [isMuted, setIsMuted] = useState(false);
+            const [theme, setTheme] = useState('indigo'); // indigo, cyan, sunset
+            
+            const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+            const [formStatus, setFormStatus] = useState('');
+
+            // Boot simulation
+            useEffect(() => {
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.floor(Math.random() * 20) + 8;
+                    if (progress >= 100) {
+                        progress = 100;
+                        clearInterval(interval);
+                        setTimeout(() => setIsBooted(true), 400);
+                    }
+                    setBootProgress(progress);
+                }, 100);
+                return () => clearInterval(interval);
+            }, []);
+
+            // Lucide update handler
+            useEffect(() => {
+                if (isBooted && window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, [isBooted, currentPage, selectedProject]);
+
+            const handleNav = (page) => {
+                playSoftAudio('click');
+                setCurrentPage(page);
+                setSelectedProject(null);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const handleProjectSelect = (project) => {
+                playSoftAudio('success');
+                setSelectedProject(project);
+                setCurrentPage('project-detail');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            const toggleMute = () => {
+                synthBlocked = !synthBlocked;
+                setIsMuted(synthBlocked);
+            };
+
+            const handleFormSubmit = (e) => {
+                e.preventDefault();
+                playSoftAudio('success');
+                setFormStatus('Sending message...');
+                setTimeout(() => {
+                    setFormStatus('Thank you! Message transmitted successfully.');
+                    setFormData({ name: '', email: '', message: '' });
+                    setTimeout(() => setFormStatus(''), 4000);
+                }, 1200);
+            };
+
+            if (!isBooted) {
+                return (
+                    <div className="boot-screen">
+                        <div className="boot-loader">
+                            <h3 style={{ color: '#fff', fontSize: '1.25rem', letterSpacing: '2px', fontWeight: 600 }}>
+                                DEVENDRA NICHAM
+                            </h3>
+                            <div style={{ color: '#64748b', fontSize: '0.85rem', marginTop: '4px' }}>
+                                Loading Digital Experience...
+                            </div>
+                            <div className="boot-bar">
+                                <div className="boot-fill" style={{ width: `${bootProgress}%` }}></div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+                    {/* Header */}
+                    <header style={{
+                        position: 'sticky',
+                        top: 0,
+                        zIndex: 100,
+                        background: 'rgba(3, 7, 18, 0.75)',
+                        backdropFilter: 'blur(12px)',
+                        borderBottom: '1px solid var(--panel-border)'
+                    }}>
+                        <div style={{
+                            maxWidth: '1200px',
+                            margin: '0 auto',
+                            padding: '16px 24px',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center'
+                        }}>
+                            {/* Logo */}
+                            <div onClick={() => handleNav('home')} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+                                <span className="status-dot"></span>
+                                <span style={{
+                                    fontFamily: 'Space Grotesk',
+                                    fontSize: '1.2rem',
+                                    fontWeight: 800,
+                                    background: 'var(--accent-gradient)',
+                                    WebkitBackgroundClip: 'text',
+                                    WebkitTextFillColor: 'transparent'
+                                }}>
+                                    Devendra.N
+                                </span>
+                            </div>
+
+                            {/* Nav menu links */}
+                            <nav style={{ display: 'flex', gap: '28px', alignItems: 'center' }}>
+                                <a className={`nav-item ${currentPage === 'home' ? 'active' : ''}`} onClick={() => handleNav('home')}>Home</a>
+                                <a className={`nav-item ${currentPage === 'projects' || currentPage === 'project-detail' ? 'active' : ''}`} onClick={() => handleNav('projects')}>Projects</a>
+                                <a className={`nav-item ${currentPage === 'skills' ? 'active' : ''}`} onClick={() => handleNav('skills')}>Skills</a>
+                                <a className={`nav-item ${currentPage === 'timeline' ? 'active' : ''}`} onClick={() => handleNav('timeline')}>Resume</a>
+                                <a className={`nav-item ${currentPage === 'contact' ? 'active' : ''}`} onClick={() => handleNav('contact')}>Contact</a>
+                            </nav>
+
+                            {/* Actions area */}
+                            <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+                                {/* Theme selectors */}
+                                <div style={{ display: 'flex', gap: '6px' }}>
+                                    <span className={`theme-circle active`} style={{ backgroundColor: '#6366f1' }} onClick={() => { playSoftAudio('click'); setTheme('indigo'); document.body.className='theme-indigo'; }}></span>
+                                    <span className={`theme-circle`} style={{ backgroundColor: '#06b6d4' }} onClick={() => { playSoftAudio('click'); setTheme('cyan'); document.body.className='theme-cyan'; }}></span>
+                                    <span className={`theme-circle`} style={{ backgroundColor: '#f97316' }} onClick={() => { playSoftAudio('click'); setTheme('sunset'); document.body.className='theme-sunset'; }}></span>
+                                </div>
+
+                                <button onClick={toggleMute} style={{
+                                    background: 'transparent',
+                                    border: 'none',
+                                    color: 'var(--text-secondary)',
+                                    cursor: 'pointer',
+                                    display: 'flex',
+                                    alignItems: 'center'
+                                }}>
+                                    <i className="lucide" data-lucide={isMuted ? "volume-x" : "volume-2"} style={{ width: '18px', height: '18px' }}></i>
+                                </button>
+                                
+                                <button className="btn-primary" onClick={() => setConsoleOpen(true)} style={{ padding: '8px 14px', fontSize: '0.8rem' }}>
+                                    <i className="lucide" data-lucide="terminal" style={{ width: '14px', height: '14px' }}></i>
+                                    CONSOLE
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Main Content Area */}
+                    <main style={{ flex: 1, maxWidth: '1200px', width: '100%', margin: '0 auto', padding: '40px 24px' }}>
+                        
+                        {/* 1. HOME SCREEN */}
+                        {currentPage === 'home' && (
+                            <div className="page-transition" style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '40px', alignItems: 'center', minHeight: '70vh' }}>
+                                <div>
+                                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: 'rgba(99, 102, 241, 0.08)', border: '1px solid rgba(99, 102, 241, 0.15)', borderRadius: '30px', marginBottom: '24px' }}>
+                                        <span className="status-dot"></span>
+                                        <span style={{ fontSize: '0.75rem', color: 'var(--primary-accent)', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>Available for Internships & Projects</span>
+                                    </div>
+                                    <h1 style={{ fontSize: '3.5rem', lineHeight: '1.15', marginBottom: '16px' }}>
+                                        Hello, I'm <br />
+                                        <span style={{
+                                            background: 'var(--accent-gradient)',
+                                            WebkitBackgroundClip: 'text',
+                                            WebkitTextFillColor: 'transparent'
+                                        }}>Devendra Nicham</span>
+                                    </h1>
+                                    <h3 style={{ color: 'var(--text-secondary)', fontSize: '1.4rem', fontWeight: 500, marginBottom: '24px' }}>
+                                        Full Stack Software Developer
+                                    </h3>
+                                    <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', lineHeight: '1.6', marginBottom: '32px', maxWidth: '600px' }}>
+                                        I craft responsive web applications and backend systems using Java, Node.js, React, and MongoDB. I focus on creating fast, reliable, and clean solutions for real-world problems.
+                                    </p>
+                                    <div style={{ display: 'flex', gap: '16px' }}>
+                                        <button className="btn-primary" onClick={() => handleNav('projects')}>
+                                            View Projects
+                                            <i className="lucide" data-lucide="arrow-right" style={{ width: '16px', height: '16px' }}></i>
+                                        </button>
+                                        <a href="resume.pdf" download="Devendra_Nicham_Resume.pdf" className="btn-outline">
+                                            Download Resume
+                                            <i className="lucide" data-lucide="download" style={{ width: '16px', height: '16px' }}></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'center' }}>
+                                    <Interactive3DCanvas theme={theme} />
+                                </div>
+                            </div>
+                        )}
+
+                        {/* 2. PROJECTS SCREEN */}
+                        {currentPage === 'projects' && (
+                            <div className="page-transition">
+                                <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+                                    <h2 style={{ fontSize: '2.2rem', marginBottom: '12px' }}>Integrated System Modules</h2>
+                                    <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto' }}>
+                                        An overview of core software products and blueprints I have developed. Click on any project card to view complete specifications.
+                                    </p>
+                                </div>
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '24px' }}>
+                                    {projectData.map((project) => (
+                                        <div 
+                                            key={project.id} 
+                                            className="glass-card glass-card-hover project-card"
+                                            onClick={() => handleProjectSelect(project)}
+                                            onMouseEnter={() => playSoftAudio('hover')}
+                                        >
+                                            <div>
+                                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                                                    <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(99, 102, 241, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-accent)' }}>
+                                                        <i className="lucide" data-lucide="folder-code" style={{ width: '20px', height: '20px' }}></i>
+                                                    </div>
+                                                    <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>0{project.id}</span>
+                                                </div>
+                                                <h3 style={{ fontSize: '1.2rem', marginBottom: '8px', color: 'var(--text-primary)' }}>{project.title}</h3>
+                                                <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', lineHeight: '1.5', marginBottom: '20px' }}>
+                                                    {project.shortDesc}
+                                                </p>
+                                            </div>
+                                            <div>
+                                                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '16px' }}>
+                                                    {project.tech.map((t, idx) => (
+                                                        <span key={idx} className="tech-tag">{t.toUpperCase()}</span>
+                                                    ))}
+                                                </div>
+                                                <div style={{ color: 'var(--primary-accent)', fontSize: '0.85rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                                    Explore Details
+                                                    <i className="lucide" data-lucide="chevron-right" style={{ width: '14px', height: '14px' }}></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        {/* 3. PROJECT DETAIL SCREEN */}
+                        {currentPage === 'project-detail' && selectedProject && (
+                            <div className="page-transition">
+                                {/* Details page back nav */}
+                                <button className="btn-outline" onClick={() => handleNav('projects')} style={{ marginBottom: '32px', padding: '8px 16px', fontSize: '0.85rem' }}>
+                                    <i className="lucide" data-lucide="arrow-left" style={{ width: '14px', height: '14px' }}></i>
+                                    Back to Projects
+                                </button>
+
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '20px', borderBottom: '1px solid var(--panel-border)', paddingBottom: '24px' }}>
+                                    <div>
+                                        <h2 style={{ fontSize: '2.5rem', marginBottom: '8px' }}>{selectedProject.title}</h2>
+                                        <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>{selectedProject.shortDesc}</p>
+                                    </div>
+                                    <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                                        {selectedProject.tech.map((t, idx) => (
+                                            <span key={idx} className="tech-tag" style={{ fontSize: '0.85rem', padding: '6px 12px' }}>{t.toUpperCase()}</span>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="detail-grid">
+                                    {/* Left Description Column */}
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+                                        <div className="glass-card" style={{ padding: '28px' }}>
+                                            <h3 style={{ fontSize: '1.25rem', marginBottom: '16px', borderBottom: '1px solid var(--panel-border)', paddingBottom: '10px' }}>
+                                                Project Specifications
+                                            </h3>
+                                            <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6', fontSize: '0.98rem' }}>
+                                                {selectedProject.description}
+                                            </p>
+                                        </div>
+
+                                        <div className="glass-card" style={{ padding: '28px' }}>
+                                            <h3 style={{ fontSize: '1.25rem', marginBottom: '16px', borderBottom: '1px solid var(--panel-border)', paddingBottom: '10px' }}>
+                                                Core Features & Outcomes
+                                            </h3>
+                                            <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                                                {selectedProject.features.map((feature, idx) => (
+                                                    <li key={idx} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: '1.5' }}>
+                                                        <i className="lucide" data-lucide="check" style={{ width: '16px', height: '16px', color: 'var(--primary-accent)', marginTop: '3px', flexShrink: 0 }}></i>
+                                                        <span>{feature}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    {/* Right Specs Column */}
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+                                        <div className="glass-card" style={{ padding: '28px' }}>
+                                            <h3 style={{ fontSize: '1.2rem', marginBottom: '16px' }}>Project Information</h3>
+                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', fontSize: '0.9rem' }}>
+                                                <div>
+                                                    <div style={{ color: 'var(--text-muted)', marginBottom: '4px' }}>Role</div>
+                                                    <div style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Lead Software Engineer</div>
+                                                </div>
+                                                <div>
+                                                    <div style={{ color: 'var(--text-muted)', marginBottom: '4px' }}>Development Duration</div>
+                                                    <div style={{ color: 'var(--text-primary)', fontWeight: 500 }}>2-3 Months</div>
+                                                </div>
+                                                <div>
+                                                    <div style={{ color: 'var(--text-muted)', marginBottom: '4px' }}>Repository Type</div>
+                                                    <div style={{ color: 'var(--text-primary)', fontWeight: 500 }}>Open Source / GitHub</div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className="glass-card" style={{ padding: '28px', textAlign: 'center' }}>
+                                            <h3 style={{ fontSize: '1.2rem', marginBottom: '20px' }}>Interactive Links</h3>
+                                            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                                                <a href={selectedProject.codeUrl} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ justifyContent: 'center' }}>
+                                                    <i className="lucide" data-lucide="github" style={{ width: '16px', height: '16px' }}></i>
+                                                    View Source Code
+                                                </a>
+                                                <button className="btn-outline" onClick={() => alert('Launching local prototype mockup... Link synced.')} style={{ justifyContent: 'center' }}>
+                                                    <i className="lucide" data-lucide="external-link" style={{ width: '16px', height: '16px' }}></i>
+                                                    Launch Live Demo
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* 4. SKILLS SCREEN */}
+                        {currentPage === 'skills' && (
+                            <div className="page-transition">
+                                <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+                                    <h2 style={{ fontSize: '2.2rem', marginBottom: '12px' }}>Technical Skill Loadout</h2>
+                                    <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto' }}>
+                                        A categorized collection of programming languages, libraries, framework components, and tools in my technology stack.
+                                    </p>
+                                </div>
+
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '30px' }}>
+                                    {/* Languages */}
+                                    <div className="glass-card" style={{ padding: '28px' }}>
+                                        <h3 style={{ fontSize: '1.25rem', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--primary-accent)' }}>
+                                            <i className="lucide" data-lucide="code-2" style={{ width: '20px', height: '20px' }}></i>
+                                            Core Languages
+                                        </h3>
+                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                                            {['Java', 'C', 'HTML5', 'CSS3', 'PHP'].map((s, idx) => (
+                                                <div key={idx} className="skill-badge" onMouseEnter={() => playSoftAudio('hover')}>{s}</div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* Frontend */}
+                                    <div className="glass-card" style={{ padding: '28px' }}>
+                                        <h3 style={{ fontSize: '1.25rem', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--primary-accent)' }}>
+                                            <i className="lucide" data-lucide="layout" style={{ width: '20px', height: '20px' }}></i>
+                                            Frontend Engineering
+                                        </h3>
+                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                                            {['React', 'Tailwind CSS', 'JavaScript', 'Vite', 'Flutter'].map((s, idx) => (
+                                                <div key={idx} className="skill-badge" onMouseEnter={() => playSoftAudio('hover')}>{s}</div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* Backend */}
+                                    <div className="glass-card" style={{ padding: '28px' }}>
+                                        <h3 style={{ fontSize: '1.25rem', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--primary-accent)' }}>
+                                            <i className="lucide" data-lucide="server" style={{ width: '20px', height: '20px' }}></i>
+                                            Backend & API Frameworks
+                                        </h3>
+                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                                            {['Node.js', 'Express.js', 'FastAPI', 'Spring Boot'].map((s, idx) => (
+                                                <div key={idx} className="skill-badge" onMouseEnter={() => playSoftAudio('hover')}>{s}</div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* Databases */}
+                                    <div className="glass-card" style={{ padding: '28px' }}>
+                                        <h3 style={{ fontSize: '1.25rem', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--primary-accent)' }}>
+                                            <i className="lucide" data-lucide="database" style={{ width: '20px', height: '20px' }}></i>
+                                            Databases & Storage
+                                        </h3>
+                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                                            {['SQL Server', 'PostgreSQL', 'MongoDB', 'MySQL'].map((s, idx) => (
+                                                <div key={idx} className="skill-badge" onMouseEnter={() => playSoftAudio('hover')}>{s}</div>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* AI & Automation */}
+                                    <div className="glass-card" style={{ padding: '28px' }}>
+                                        <h3 style={{ fontSize: '1.25rem', marginBottom: '20px', display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--primary-accent)' }}>
+                                            <i className="lucide" data-lucide="cpu" style={{ width: '20px', height: '20px' }}></i>
+                                            AI & Automation
+                                        </h3>
+                                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                                            {['Antigravity', 'n8n', 'Puppeteer', 'Python'].map((s, idx) => (
+                                                <div key={idx} className="skill-badge" onMouseEnter={() => playSoftAudio('hover')}>{s}</div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* 5. TIMELINE SCREEN */}
+                        {currentPage === 'timeline' && (
+                            <div className="page-transition" style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.9fr', gap: '40px' }}>
+                                <div>
+                                    <h2 style={{ fontSize: '2rem', marginBottom: '32px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                        <i className="lucide" data-lucide="graduation-cap" style={{ width: '26px', height: '26px', color: 'var(--primary-accent)' }}></i>
+                                        Academic Pathway
+                                    </h2>
+                                    <div className="timeline-container">
+                                        <div className="timeline-item">
+                                            <div className="timeline-node"></div>
+                                            <span style={{ fontSize: '0.82rem', color: 'var(--primary-accent)', fontWeight: 600 }} className="font-tech">PURSUING</span>
+                                            <h3 style={{ fontSize: '1.15rem', marginTop: '4px', marginBottom: '6px' }}>Master of Computer Applications (MCA)</h3>
+                                            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontWeight: 500, marginBottom: '6px' }}>Bharati Vidyapeeth Institute of Management & Technology, Mumbai</p>
+                                            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Acquiring advanced methodologies in software architectures, systems design, and database systems.</p>
+                                        </div>
+
+                                        <div className="timeline-item">
+                                            <div className="timeline-node"></div>
+                                            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }} className="font-tech">2021 - 2024</span>
+                                            <h3 style={{ fontSize: '1.15rem', marginTop: '4px', marginBottom: '6px' }}>B.Sc. in Computer Science</h3>
+                                            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontWeight: 500, marginBottom: '6px' }}>University of Mumbai</p>
+                                            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '4px' }}>Graduated with a CGPA of 8.16/10.0</p>
+                                            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Covered programming foundations, mathematical modeling, discrete mathematics, and algorithms.</p>
+                                        </div>
+
+                                        <div className="timeline-item">
+                                            <div className="timeline-node"></div>
+                                            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }} className="font-tech">2021</span>
+                                            <h3 style={{ fontSize: '1.15rem', marginTop: '4px', marginBottom: '6px' }}>HSC (Science Stream)</h3>
+                                            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontWeight: 500 }}>Bhandup College, Mumbai</p>
+                                            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Scored 78.83%</p>
+                                        </div>
+
+                                        <div className="timeline-item" style={{ marginBottom: 0 }}>
+                                            <div className="timeline-node"></div>
+                                            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 600 }} className="font-tech">2020</span>
+                                            <h3 style={{ fontSize: '1.15rem', marginTop: '4px', marginBottom: '6px' }}>SSC</h3>
+                                            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontWeight: 500 }}>Navjeevan Vidyamandir, Mumbai</p>
+                                            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Scored 78.40%</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h2 style={{ fontSize: '2rem', marginBottom: '32px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                        <i className="lucide" data-lucide="award" style={{ width: '26px', height: '26px', color: 'var(--primary-accent)' }}></i>
+                                        Certifications
+                                    </h2>
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                                        {[
+                                            { title: 'NPTEL Java Programming Certification', desc: '12-Week rigorous computer programming course by IIT.' },
+                                            { title: 'NPTEL Cloud Computing course', desc: '12-Week certification covering distributed architectures and deployment strategies.' },
+                                            { title: 'Cisco Networking Academy: Python Essentials 1', desc: 'Covered algorithms, syntax structure, and Python basics.' },
+                                            { title: 'Microsoft Learn: Generative AI in Azure', desc: 'Understanding LLM architectures, neural connections, and custom training sets.' },
+                                            { title: 'Forage Solutions Architecture Simulation', desc: 'Simulated professional cloud deployment tasks.' },
+                                            { title: 'Forage Advanced Software Engineering Simulation', desc: 'Fitted industry design models and agile paradigms.' }
+                                        ].map((cert, idx) => (
+                                            <div key={idx} className="glass-card" style={{ padding: '20px' }}>
+                                                <h4 style={{ fontSize: '1rem', color: 'var(--text-primary)', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                                    <i className="lucide" data-lucide="shield-check" style={{ width: '18px', height: '18px', color: 'var(--primary-accent)', flexShrink: 0 }}></i>
+                                                    {cert.title}
+                                                </h4>
+                                                <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', lineHeight: '1.4' }}>{cert.desc}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* 6. CONTACT SCREEN */}
+                        {currentPage === 'contact' && (
+                            <div className="page-transition" style={{ display: 'grid', gridTemplateColumns: '0.9fr 1.1fr', gap: '40px' }}>
+                                <div>
+                                    <h2 style={{ fontSize: '2.2rem', marginBottom: '16px' }}>Establish Link</h2>
+                                    <p style={{ color: 'var(--text-secondary)', lineHeight: '1.6', marginBottom: '32px' }}>
+                                        If you would like to connect for developer positions, project collaborations, or general technical questions, feel free to send a signal.
+                                    </p>
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                                        <div className="glass-card" style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '16px' }}>
+                                            <div style={{ color: 'var(--primary-accent)' }}><i className="lucide" data-lucide="mail" style={{ width: '22px', height: '22px' }}></i></div>
+                                            <div>
+                                                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>EMAIL ADDRESS</div>
+                                                <a href="mailto:devanicham10@gmail.com" style={{ color: 'var(--text-primary)', textDecoration: 'none', fontWeight: 500, fontSize: '0.95rem' }}>devanicham10@gmail.com</a>
+                                            </div>
+                                        </div>
+
+                                        <div className="glass-card" style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '16px' }}>
+                                            <div style={{ color: 'var(--primary-accent)' }}><i className="lucide" data-lucide="phone" style={{ width: '22px', height: '22px' }}></i></div>
+                                            <div>
+                                                <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>PHONE CONTACT</div>
+                                                <a href="tel:+919372812969" style={{ color: 'var(--text-primary)', textDecoration: 'none', fontWeight: 500, fontSize: '0.95rem' }}>+91 9372812969</a>
+                                            </div>
+                                        </div>
+
+                                        <div style={{ display: 'flex', gap: '12px' }}>
+                                            <a href="https://linkedin.com/in/devendra-nicham-40931726b" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ flex: 1, justifyContent: 'center' }}>
+                                                <i className="lucide" data-lucide="linkedin" style={{ width: '16px', height: '16px' }}></i>
+                                                LinkedIn
+                                            </a>
+                                            <a href="https://github.com/dev10-tech" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ flex: 1, justifyContent: 'center' }}>
+                                                <i className="lucide" data-lucide="github" style={{ width: '16px', height: '16px' }}></i>
+                                                GitHub
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="glass-card" style={{ padding: '32px' }}>
+                                    <h3 style={{ fontSize: '1.25rem', marginBottom: '24px' }}>Send Direct Message</h3>
+                                    <form onSubmit={handleFormSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                                            <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>YOUR NAME</label>
+                                            <input 
+                                                type="text" 
+                                                value={formData.name}
+                                                onChange={(e) => setFormData({...formData, name: e.target.value})}
+                                                required
+                                                style={{
+                                                    background: 'rgba(255, 255, 255, 0.02)',
+                                                    border: '1px solid var(--panel-border)',
+                                                    color: '#fff',
+                                                    padding: '10px 14px',
+                                                    borderRadius: '8px',
+                                                    fontSize: '0.9rem',
+                                                    outline: 'none',
+                                                    fontFamily: 'inherit',
+                                                    transition: 'border-color 0.2s'
+                                                }}
+                                            />
+                                        </div>
+
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                                            <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>EMAIL ADDRESS</label>
+                                            <input 
+                                                type="email" 
+                                                value={formData.email}
+                                                onChange={(e) => setFormData({...formData, email: e.target.value})}
+                                                required
+                                                style={{
+                                                    background: 'rgba(255, 255, 255, 0.02)',
+                                                    border: '1px solid var(--panel-border)',
+                                                    color: '#fff',
+                                                    padding: '10px 14px',
+                                                    borderRadius: '8px',
+                                                    fontSize: '0.9rem',
+                                                    outline: 'none',
+                                                    fontFamily: 'inherit',
+                                                    transition: 'border-color 0.2s'
+                                                }}
+                                            />
+                                        </div>
+
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                                            <label style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>MESSAGE CONTENT</label>
+                                            <textarea 
+                                                value={formData.message}
+                                                onChange={(e) => setFormData({...formData, message: e.target.value})}
+                                                required
+                                                rows="4"
+                                                style={{
+                                                    background: 'rgba(255, 255, 255, 0.02)',
+                                                    border: '1px solid var(--panel-border)',
+                                                    color: '#fff',
+                                                    padding: '10px 14px',
+                                                    borderRadius: '8px',
+                                                    fontSize: '0.9rem',
+                                                    outline: 'none',
+                                                    fontFamily: 'inherit',
+                                                    resize: 'none',
+                                                    transition: 'border-color 0.2s'
+                                                }}
+                                            ></textarea>
+                                        </div>
+
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '10px' }}>
+                                            <span style={{ fontSize: '0.85rem', color: 'var(--primary-accent)', fontWeight: 500 }}>
+                                                {formStatus}
+                                            </span>
+                                            <button type="submit" className="btn-primary">
+                                                Transmit Message
+                                                <i className="lucide" data-lucide="send" style={{ width: '14px', height: '14px' }}></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+
+                    {/* Footer */}
+                    <footer style={{
+                        background: 'rgba(3, 7, 18, 0.9)',
+                        borderTop: '1px solid var(--panel-border)',
+                        padding: '24px'
+                    }}>
+                        <div style={{
+                            maxWidth: '1200px',
+                            margin: '0 auto',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            flexWrap: 'wrap',
+                            gap: '16px',
+                            fontSize: '0.82rem',
+                            color: 'var(--text-muted)'
+                        }}>
+                            <div>
+                                &copy; {new Date().getFullYear()} Devendra Nicham. All rights reserved.
+                            </div>
+                            <div style={{ display: 'flex', gap: '20px' }}>
+                                <a href="https://github.com/dev10-tech" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>GitHub</a>
+                                <a href="https://linkedin.com/in/devendra-nicham-40931726b" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'none' }}>LinkedIn</a>
+                                <a onClick={() => setConsoleOpen(true)} style={{ color: 'var(--primary-accent)', textDecoration: 'none', cursor: 'pointer', fontWeight: 600 }}>Developer Console</a>
+                            </div>
+                        </div>
+                    </footer>
+
+                    {/* Collapsible Console Drawer */}
+                    <DeveloperConsole isOpen={consoleOpen} onClose={() => setConsoleOpen(false)} />
+                </div>
+            );
+        }
+
+        // Render application
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+
+        // Refresh icons periodically
+        setInterval(() => {
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Node.js dependencies
+node_modules/
+jspm_packages/
+
+# Build and target folders
+dist/
+build/
+bin/
+obj/
+
+# Portable tool directories and download packages
+node-portable/
+node-portable.zip
+git-portable/
+git-portable.exe
+PortableGit/
+
+# Local configuration logs and scripts
+*.log
+*.ps1
+install.log
+install.ps1
+build.ps1
+push.ps1
+
+# Editor configs
+.vscode/
+.idea/
+.suo
+.user
+.DS_Store
