@@ -12,6 +12,18 @@ app.use(express.json());
 // Devendra's Resume Data store
 const projects = [
   {
+    id: 0,
+    title: "IT Skill Gap & Demand Analysis",
+    description: "MCA research and market intelligence platform that analyzes industry skill demand from job market data and compares it against student skill availability.",
+    tech: ["React", "Vite", "Data Visualization", "Python", "Netlify"],
+    liveUrl: "https://it-skill-gap-analysis.netlify.app",
+    features: [
+      "Analyzes real-world IT job market skill demand trends and emerging technology requirements",
+      "Compares industry demand metrics against student skill readiness to highlight critical skill gaps",
+      "Interactive research dashboard deployed live on Netlify"
+    ]
+  },
+  {
     id: 1,
     title: "QuickRef.Notes",
     description: "Web-based quick reference platform providing concise and structured information on programming concepts and technologies.",

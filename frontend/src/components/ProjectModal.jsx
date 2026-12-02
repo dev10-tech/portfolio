@@ -190,8 +190,36 @@ export default function ProjectModal({ project, onClose, playSound }) {
             paddingTop: '1.5rem'
           }}
         >
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                if (playSound) playSound();
+              }}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.5rem',
+                padding: '0.7rem 1.4rem',
+                borderRadius: '9999px',
+                background: 'linear-gradient(135deg, #6366f1 0%, #a855f7 100%)',
+                border: '1px solid rgba(168, 85, 247, 0.4)',
+                color: '#ffffff',
+                textDecoration: 'none',
+                fontSize: '0.88rem',
+                fontWeight: 600,
+                fontFamily: 'var(--font-mono)',
+                transition: 'transform 0.2s ease'
+              }}
+            >
+              <ExternalLink size={16} />
+              Live Demo
+            </a>
+          )}
           <a
-            href="https://github.com/dev10-tech"
+            href={project.repoUrl || 'https://github.com/dev10-tech'}
             target="_blank"
             rel="noopener noreferrer"
             style={{

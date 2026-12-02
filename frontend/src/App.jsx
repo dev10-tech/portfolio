@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import CreativeParticles from './components/CreativeParticles';
 import ProjectModal from './components/ProjectModal';
+import CertificationsCarousel from './components/CertificationsCarousel';
 import Terminal from './components/Terminal';
 import { playChime } from './utils/audioSynth';
 import { 
@@ -139,35 +140,64 @@ export default function App() {
     }
   ];
 
-  // 3. Certifications (from Image 3)
+  // 3. Certifications (3D Coverflow Showcase)
   const certifications = [
     {
-      title: 'NPTEL Java Programming Certification',
-      details: '12-Week rigorous computer programming course by IIT.'
+      issuer: 'NPTEL · IIT Kharagpur',
+      title: 'Programming in Java (Elite)',
+      details: 'Completed 12-week Elite certification in Programming in Java with a 72% consolidated score.',
+      year: '2026',
+      image: '/certificates/nptel-java.png'
     },
     {
-      title: 'NPTEL Cloud Computing course',
-      details: '12-Week certification covering distributed architectures and deployment strategies.'
+      issuer: 'Walmart Global Tech · Forage',
+      title: 'Advanced Software Engineering',
+      details: 'Completed practical tasks in Advanced Data Structures, Software Architecture, Relational Database Design & Data Munging.',
+      year: '2025',
+      image: '/certificates/walmart-software-eng.png'
     },
     {
-      title: 'Cisco Networking Academy: Python Essentials 1',
-      details: 'Covered algorithms, syntax structure, and Python basics.'
+      issuer: 'JPMorgan Chase & Co. · Forage',
+      title: 'Quantitative Research Simulation',
+      details: 'Completed practical tasks in price data analysis, commodity storage contracts, credit risk analysis & FICO bucketing.',
+      year: '2025',
+      image: '/certificates/jpmorgan-quant.png'
     },
     {
-      title: 'Microsoft Learn: Generative AI in Azure',
-      details: 'Understanding LLM architectures, neural connections, and custom training sets.'
+      issuer: 'AWS · Forage',
+      title: 'Solutions Architecture Simulation',
+      details: 'Completed practical cloud architecture tasks in designing a simple, scalable hosting architecture on AWS.',
+      year: '2025',
+      image: '/certificates/aws-solutions-arch.png'
     },
     {
-      title: 'Forage Solutions Architecture Simulation',
-      details: 'Simulated professional cloud deployment tasks.'
+      issuer: 'Microsoft Learn',
+      title: 'Develop Generative AI Apps in Azure',
+      details: 'Completed Microsoft Learn path on building generative AI applications and LLM workflows in Azure.',
+      year: '2025',
+      image: '/certificates/microsoft-azure-genai.png'
     }
   ];
 
   // 4. Projects data
   const projects = [
     {
-      id: 1,
+      id: 0,
       num: '01',
+      title: 'IT Skill Gap & Demand Analysis',
+      subtitle: 'MCA Research & Market Intelligence Dashboard',
+      description: 'IT Skill Demand and Skill Gap Analysis Platform that analyzes industry skill demand from real-world job market data and compares it with student skill availability.',
+      tech: ['React', 'Vite', 'Data Visualization', 'Python', 'Netlify'],
+      liveUrl: 'https://it-skill-gap-analysis.netlify.app',
+      features: [
+        'Analyzes industry IT skill demand trends from real-world job market datasets',
+        'Compares market demand against student skill availability to surface critical skill gaps',
+        'Interactive analytics dashboard deployed live on Netlify'
+      ]
+    },
+    {
+      id: 1,
+      num: '02',
       title: 'Review Hub',
       subtitle: 'Real-Time Scraping & Feedback Engine',
       description: 'Full-stack intelligence platform that searches enterprise companies and extracts real-time reviews from public sources with anti-bot evasion and sentiment aggregation.',
@@ -179,7 +209,7 @@ export default function App() {
     },
     {
       id: 2,
-      num: '02',
+      num: '03',
       title: 'QuickRef.Notes',
       subtitle: 'Developer Architecture & Knowledge Platform',
       description: 'Web-based quick reference platform providing concise and structured information on programming concepts and modern technologies.',
@@ -191,7 +221,7 @@ export default function App() {
     },
     {
       id: 3,
-      num: '03',
+      num: '04',
       title: 'IntraNav AI',
       subtitle: 'Indoor 3D Navigation & Pathfinding Mobile App',
       description: 'Mobile application developed for indoor navigation using blueprint-based mapping and route visualization features.',
@@ -204,7 +234,7 @@ export default function App() {
     },
     {
       id: 4,
-      num: '04',
+      num: '05',
       title: 'Evolve Space Web Application',
       subtitle: '3D Interactive Product & Web Architecture',
       description: 'Web application focused on product display and smooth user interaction experience with database integration.',
@@ -519,123 +549,99 @@ export default function App() {
         </div>
       </section>
 
-      {/* ACADEMIC PATHWAY & CERTIFICATIONS (Image 3 exact content) */}
+      {/* ACADEMIC PATHWAY & CERTIFICATIONS */}
       <section id="pathway" className="section-wrap">
         <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
-          <div 
-            style={{ 
-              display: 'grid', 
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-              gap: '3rem' 
-            }}
-          >
-            {/* Left: Academic Pathway */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2.5rem' }}>
-                <GraduationCap size={28} color="#818cf8" />
-                <h3 
-                  style={{ 
-                    fontFamily: 'var(--font-sans)', 
-                    fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', 
-                    fontWeight: 700, 
-                    color: '#ffffff' 
-                  }}
-                >
-                  Academic Pathway
-                </h3>
-              </div>
+          {/* Academic Pathway */}
+          <div style={{ maxWidth: '900px', margin: '0 auto 5.5rem auto' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2.5rem' }}>
+              <GraduationCap size={28} color="#818cf8" />
+              <h3 
+                style={{ 
+                  fontFamily: 'var(--font-sans)', 
+                  fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', 
+                  fontWeight: 700, 
+                  color: '#ffffff' 
+                }}
+              >
+                Academic Pathway
+              </h3>
+            </div>
 
-              <div className="timeline-track">
-                {academicPathway.map((item, idx) => (
-                  <div key={idx} className="timeline-item">
-                    <span className="timeline-dot" />
-                    <div>
-                      <span 
-                        style={{ 
-                          fontFamily: 'var(--font-mono)', 
-                          fontSize: '0.78rem', 
-                          fontWeight: 700, 
-                          color: '#818cf8', 
-                          letterSpacing: '0.08em',
-                          textTransform: 'uppercase',
-                          display: 'block',
-                          marginBottom: '0.3rem'
-                        }}
-                      >
-                        {item.status}
-                      </span>
-                      <h4 
-                        style={{ 
-                          fontFamily: 'var(--font-sans)', 
-                          fontSize: '1.25rem', 
-                          fontWeight: 700, 
-                          color: '#f8fafc',
-                          marginBottom: '0.35rem'
-                        }}
-                      >
-                        {item.degree}
-                      </h4>
-                      <p style={{ color: '#94a3b8', fontSize: '0.95rem', marginBottom: '0.4rem', fontWeight: 400 }}>
-                        {item.institution}
+            <div className="timeline-track">
+              {academicPathway.map((item, idx) => (
+                <div key={idx} className="timeline-item">
+                  <span className="timeline-dot" />
+                  <div>
+                    <span 
+                      style={{ 
+                        fontFamily: 'var(--font-mono)', 
+                        fontSize: '0.78rem', 
+                        fontWeight: 700, 
+                        color: '#818cf8', 
+                        letterSpacing: '0.08em',
+                        textTransform: 'uppercase',
+                        display: 'block',
+                        marginBottom: '0.3rem'
+                      }}
+                    >
+                      {item.status}
+                    </span>
+                    <h4 
+                      style={{ 
+                        fontFamily: 'var(--font-sans)', 
+                        fontSize: '1.25rem', 
+                        fontWeight: 700, 
+                        color: '#f8fafc',
+                        marginBottom: '0.35rem'
+                      }}
+                    >
+                      {item.degree}
+                    </h4>
+                    <p style={{ color: '#94a3b8', fontSize: '0.95rem', marginBottom: '0.4rem', fontWeight: 400 }}>
+                      {item.institution}
+                    </p>
+                    {item.grade && (
+                      <p style={{ color: '#cbd5e1', fontSize: '0.9rem', marginBottom: '0.4rem', fontWeight: 500 }}>
+                        {item.grade}
                       </p>
-                      {item.grade && (
-                        <p style={{ color: '#cbd5e1', fontSize: '0.9rem', marginBottom: '0.4rem', fontWeight: 500 }}>
-                          {item.grade}
-                        </p>
-                      )}
-                      {item.description && (
-                        <p style={{ color: '#64748b', fontSize: '0.88rem', lineHeight: 1.5 }}>
-                          {item.description}
-                        </p>
-                      )}
-                    </div>
+                    )}
+                    {item.description && (
+                      <p style={{ color: '#64748b', fontSize: '0.88rem', lineHeight: 1.5 }}>
+                        {item.description}
+                      </p>
+                    )}
                   </div>
-                ))}
-              </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Certifications 3D Coverflow Section */}
+          <div id="certifications">
+            <div style={{ marginBottom: '2.5rem' }}>
+              <span className="section-label" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
+                <Award size={14} color="#818cf8" />
+                VERIFIED CREDENTIALS
+              </span>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: 'clamp(2.2rem, 4vw, 3.2rem)',
+                  fontWeight: 800,
+                  color: '#ffffff',
+                  letterSpacing: '-0.02em',
+                  marginTop: '0.4rem'
+                }}
+              >
+                Certifications.
+              </h3>
             </div>
 
-            {/* Right: Certifications */}
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2.5rem' }}>
-                <Award size={28} color="#818cf8" />
-                <h3 
-                  style={{ 
-                    fontFamily: 'var(--font-sans)', 
-                    fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', 
-                    fontWeight: 700, 
-                    color: '#ffffff' 
-                  }}
-                >
-                  Certifications
-                </h3>
-              </div>
-
-              <div>
-                {certifications.map((cert, idx) => (
-                  <div key={idx} className="cert-card">
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem' }}>
-                      <CheckCircle2 size={20} color="#818cf8" style={{ marginTop: '2px', flexShrink: 0 }} />
-                      <div>
-                        <h4 
-                          style={{ 
-                            fontFamily: 'var(--font-sans)', 
-                            fontSize: '1.05rem', 
-                            fontWeight: 600, 
-                            color: '#f8fafc',
-                            marginBottom: '0.3rem'
-                          }}
-                        >
-                          {cert.title}
-                        </h4>
-                        <p style={{ color: '#94a3b8', fontSize: '0.88rem', lineHeight: 1.5 }}>
-                          {cert.details}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <CertificationsCarousel
+              certifications={certifications}
+              playSound={triggerSound}
+            />
           </div>
         </div>
       </section>
@@ -678,9 +684,38 @@ export default function App() {
                     </span>
                   ))}
                 </div>
-                <div className="project-cta">
-                  <span>Explore</span>
-                  <ArrowUpRight size={18} />
+                <div className="project-cta" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                  {proj.liveUrl && (
+                    <a
+                      href={proj.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        triggerSound(950);
+                      }}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        padding: '0.35rem 0.8rem',
+                        borderRadius: '9999px',
+                        background: 'rgba(99, 102, 241, 0.18)',
+                        border: '1px solid rgba(129, 140, 248, 0.45)',
+                        color: '#c7d2fe',
+                        fontSize: '0.78rem',
+                        fontFamily: 'var(--font-mono)',
+                        textDecoration: 'none'
+                      }}
+                    >
+                      <span>Live</span>
+                      <ExternalLink size={13} />
+                    </a>
+                  )}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                    <span>Explore</span>
+                    <ArrowUpRight size={18} />
+                  </span>
                 </div>
               </div>
             ))}

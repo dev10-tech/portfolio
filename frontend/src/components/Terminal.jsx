@@ -46,10 +46,11 @@ export default function Terminal({ isOpen, onClose, playSound }) {
       output = [
         { text: '> projects', type: 'command' },
         { text: 'ACTIVE INTEGRATION METRICS:', type: 'system' },
-        { text: '  1. Review Hub - Puppeteer scraper & sentiment dashboard', type: 'info' },
-        { text: '  2. QuickRef.Notes - Developer quick reference platform', type: 'info' },
-        { text: '  3. IntraNav AI - Indoor 3D blueprint pathfinding app', type: 'info' },
-        { text: '  4. Evolve Space - Interactive 3D product showcase', type: 'info' }
+        { text: '  1. IT Skill Gap & Demand Analysis - Market intelligence dashboard (Live)', type: 'info' },
+        { text: '  2. Review Hub - Puppeteer scraper & sentiment dashboard', type: 'info' },
+        { text: '  3. QuickRef.Notes - Developer quick reference platform', type: 'info' },
+        { text: '  4. IntraNav AI - Indoor 3D blueprint pathfinding app', type: 'info' },
+        { text: '  5. Evolve Space - Interactive 3D product showcase', type: 'info' }
       ];
     } else if (query === 'education') {
       output = [
@@ -64,11 +65,11 @@ export default function Terminal({ isOpen, onClose, playSound }) {
       output = [
         { text: '> certifications', type: 'command' },
         { text: 'VERIFIED TRAINING CREDENTIALS:', type: 'system' },
-        { text: '  - NPTEL Java programming certification (12-Weeks)', type: 'info' },
-        { text: '  - NPTEL Cloud Computing course (12-Weeks)', type: 'info' },
-        { text: '  - Cisco Networking Academy: Python Essentials 1', type: 'info' },
-        { text: '  - Microsoft Learn: Generative AI in Azure', type: 'info' },
-        { text: '  - Forage: Solutions Architecture Simulation', type: 'info' }
+        { text: '  - NPTEL: Programming in Java (Elite, 72%) [2026]', type: 'info' },
+        { text: '  - Walmart Global Tech (Forage): Advanced Software Engineering [2025]', type: 'info' },
+        { text: '  - JPMorgan Chase & Co. (Forage): Quantitative Research [2025]', type: 'info' },
+        { text: '  - AWS (Forage): Solutions Architecture Simulation [2025]', type: 'info' },
+        { text: '  - Microsoft Learn: Develop Generative AI Apps in Azure [2025]', type: 'info' }
       ];
     } else if (query === 'contact') {
       output = [
